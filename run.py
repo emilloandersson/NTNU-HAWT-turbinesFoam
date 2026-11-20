@@ -735,6 +735,9 @@ def run(turbine1_tsr=6, turbine1_active="on",
     if mesh:
         set_blockmesh(nx=nx, ny=ny, nz=nz, use_stl=use_stl)
         foampy.run("blockMesh", tee=tee)
+        if use_stl and not os.path.exists(
+                "constant/triSurface/wind_tunnel.eMesh"):
+            foampy.run("surfaceFeatureExtract", tee=tee)
     # Copy over initial conditions
     subprocess.call("cp -rf 0.orig 0 > /dev/null 2>&1", shell=True)
     if parallel:
