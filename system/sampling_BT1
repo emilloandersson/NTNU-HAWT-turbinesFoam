@@ -1,0 +1,172 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| Sampling lines and planes associated with NTNU Blind Test 1
+| See Krogstad & Eriksen 2013
+| This assumes turbine2 hub is located at (3.660, 0, 0)
+| The diameter of turbine2 is 0.894
+| Sample planes at downstream locations x/D = 1, 3, 5
+| Sample lines at downstream locations x/D = 1, 3, 5
+\*---------------------------------------------------------------------------*/
+
+planes
+{
+        type          surfaces;
+        libs          ("libsampling.so");
+        enabled       true;
+
+        //writeControl  runtime;
+        //writeInterval 7.00;
+        writeControl  writeTime;
+
+        surfaceFormat vtk;
+
+        fields        (U p nut UMean pMean nutMean UPrime2Mean k epsilon);
+
+        surfaces
+        (
+            // xy-plane at z = 0
+            BT1_xy-plane_z-0
+            {
+                type        cuttingPlane;
+                planeType   pointAndNormal;
+                pointAndNormalDict
+                {
+                    point  (0 0 0);
+                    normal (0 0 1);
+                }
+                interpolate true;
+            }
+
+            // xz-plane at y = 0
+            BT1_xz-plane_y-0
+            {
+                type        cuttingPlane;
+                planeType   pointAndNormal;
+                pointAndNormalDict
+                {
+                    point  (0 0 0);
+                    normal (0 1 0);
+                }
+                interpolate true;
+            }
+
+            // xz-planes
+            BT1_yz-plane_x-1D
+            {
+                type        cuttingPlane;
+                planeType   pointAndNormal;
+                pointAndNormalDict
+                {
+                    point  (4.554 0 0);
+                    normal (1 0 0);
+                }
+                interpolate true;
+            }
+
+            BT1_yz-plane_x-3D
+            {
+                type        cuttingPlane;
+                planeType   pointAndNormal;
+                pointAndNormalDict
+                {
+                    point  (6.342 0 0);
+                    normal (1 0 0);
+                }
+                interpolate true;
+            }
+
+            BT1_yz-plane_x-5D
+            {
+                type        cuttingPlane;
+                planeType   pointAndNormal;
+                pointAndNormalDict
+                {
+                    point  (8.130 0 0);
+                    normal (1 0 0);
+                }
+                interpolate true;
+            }
+        );
+}
+
+lines
+{
+        type                sets;
+        libs                ("libsampling.so");
+        enabled             true;
+
+        //writeControl        runtime;
+        //writeInterval       7.00;
+        writeControl        writeTime;
+
+        setFormat           raw;
+        interpolationScheme cellPoint;
+
+        fields              (U p nut UMean pMean nutMean UPrime2Mean k epsilon);
+
+        // shared values
+        horz_min            -1.3410;
+        horz_max            1.3410;
+        vert_min            -0.8046;
+        vert_max            0.8940;
+        nSamplePoints       250;
+
+        sets
+        (
+            // horizontal wake profile lines
+            BT1_horizontal_x-1D
+            {
+                type    uniform;
+                axis    distance;
+                start   (4.554 $horz_min 0);
+                end     (4.554 $horz_max 0);
+                nPoints $nSamplePoints;
+            }
+
+            BT1_horizontal_x-3D
+            {
+                type    uniform;
+                axis    distance;
+                start   (6.342 $horz_min 0);
+                end     (6.342 $horz_max 0);
+                nPoints $nSamplePoints;
+            }
+
+            BT1_horizontal_x-5D
+            {
+                type    uniform;
+                axis    distance;
+                start   (8.130 $horz_min 0);
+                end     (8.130 $horz_max 0);
+                nPoints $nSamplePoints;
+            }
+
+            // vertical wake profile lines
+            BT1_vertical_x-1D
+            {
+                type    uniform;
+                axis    distance;
+                start   (4.554 0 $vert_min);
+                end     (4.554 0 $vert_max);
+                nPoints $nSamplePoints;
+            }
+
+            BT1_vertical_x-3D
+            {
+                type    uniform;
+                axis    distance;
+                start   (6.342 0 $vert_min);
+                end     (6.342 0 $vert_max);
+                nPoints $nSamplePoints;
+            }
+
+            BT1_vertical_x-5D
+            {
+                type    uniform;
+                axis    distance;
+                start   (8.130 0 $vert_min);
+                end     (8.130 0 $vert_max);
+                nPoints $nSamplePoints;
+            }
+
+        );
+}
