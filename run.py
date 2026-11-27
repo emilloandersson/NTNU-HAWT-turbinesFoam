@@ -570,7 +570,7 @@ def make_refinement_boxes(turbine_x, turbine_y,
 
 def make_refinement_cylinders(turbine_x, turbine_y, turbine_D,
                               turbine_yaw, active,
-                              dx1_frac=0.75, dx2_frac=1.0,
+                              dx1_frac=0.75, dx2_frac=1.25,
                               dr_frac=1.5):
     """Return p1, p2, r for refinement cylinder."""
     if active == "off":
