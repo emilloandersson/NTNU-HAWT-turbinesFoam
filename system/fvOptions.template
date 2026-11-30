@@ -66,8 +66,9 @@ turbine1
             {{
                 writePerf   true;
                 writeElementPerf true;
-                nElements   28;
+                nElements   56;
                 velocitySampleRadius   2.0;
+                endEffectsCorrectAoA   true;
                 elementProfiles
                 (
                     cylinder
@@ -107,7 +108,7 @@ turbine1
         tower
         {{
             includeInTotalDrag  false; // default is false
-            nElements   6;
+            nElements   28;
             elementProfiles (cylinder);
             elementData
             ( // axial distance (turbine axis), height, diameter
@@ -122,8 +123,9 @@ turbine1
             elementProfiles (cylinder);
             elementData
             ( // axial distance, height, diameter
-                (0  0.13 0.13)
-                (0 -0.13 0.13)
+              // Gives same cross-sectional area as the circular hub
+                (0  0.051 0.13)
+                (0 -0.051 0.13)
             );
         }}
 
@@ -195,8 +197,9 @@ turbine2
             {{
                 writePerf   true;
                 writeElementPerf true;
-                nElements   28;
+                nElements   56;
                 velocitySampleRadius   2.0;
+                endEffectsCorrectAoA   true;
                 elementProfiles
                 (
                     cylinder
@@ -236,14 +239,15 @@ turbine2
         tower
         {{
             includeInTotalDrag  false; // default is false
-            nElements   6;
+            nElements   28;
             elementProfiles (cylinder);
             elementData
             ( // axial distance (turbine axis), height, diameter
-                (-0.14 -0.82 0.09)
-                (-0.14 -0.66 0.08)
-                (-0.14 -0.42 0.06)
-                (-0.14  0.00 0.05)
+                (-0.13 -0.82 0.10)
+                (-0.13 -0.64 0.08)
+                (-0.13 -0.40 0.06)
+                (-0.13  0.24 0.05)
+                (-0.13  0.00 0.05)
             );
         }}
 
@@ -253,8 +257,9 @@ turbine2
             elementProfiles (cylinder);
             elementData
             ( // axial distance, height, diameter
-                (0 0.09 0.09)
-                (0 -0.09 0.09)
+              // Gives same cross-sectional area as the circular hub
+                (0  0.0355 0.13)
+                (0 -0.0355 0.13)
             );
         }}
 
