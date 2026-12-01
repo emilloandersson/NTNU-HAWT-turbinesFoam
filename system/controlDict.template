@@ -85,12 +85,6 @@ functions
                 prime2Mean  off;
                 base        time;
             }}
-            k
-            {{
-                mean        on;
-                prime2Mean  off;
-                base        time;
-            }}
         );
     }}
 }}

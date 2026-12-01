@@ -19,7 +19,7 @@ planes
 
         surfaceFormat vtk;
 
-        fields        (U p nut k epsilon UMean UPrime2Mean pMean nutMean kMean epsilonMean);
+        fields        (U p nut UMean UPrime2Mean pMean nutMean);
 
         surfaces
         (
@@ -101,7 +101,7 @@ lines
         setFormat           raw;
         interpolationScheme cellPoint;
 
-        fields              (U p nut k epsilon UMean UPrime2Mean pMean nutMean kMean epsilonMean);
+        fields              (U p nut UMean UPrime2Mean pMean nutMean);
 
         // shared values
         horz_min            -1.3410;

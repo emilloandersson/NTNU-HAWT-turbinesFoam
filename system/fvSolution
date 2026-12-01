@@ -43,18 +43,22 @@ solvers
         relTol          0;
     }
 
-    "(U|k|epsilon|nuTilda)"
+    U
     {
         solver          smoothSolver;
-        smoother        symGaussSeidel;
-        tolerance       1e-6;
-        relTol          0.1;
+	smoother        symGaussSeidel;
+	tolerance       1e-6;
+	relTol          0.1;
+	nSweeps         1;
+	minIter         1;
     }
 
-    "(U|k|epsilon|nuTilda)Final"
+    UFinal
     {
         $U;
-        relTol          0;
+	relTol          0;
+	nSweeps         1;
+	minIter         1;
     }
 }
 
@@ -65,34 +69,7 @@ PIMPLE
     nCorrectors         2;
     nNonOrthogonalCorrectors 0;
     turbOnFinalIterOnly true;
-
-    //~ residualControl
-    //~ {
-        //~ U
-        //~ {
-            //~ tolerance 1e-6;
-            //~ relTol 0;
-        //~ }
-        //~ p
-        //~ {
-            //~ tolerance 5e-4;
-            //~ relTol 0;
-        //~ }
-    //~ }
 }
-
-//~ relaxationFactors
-//~ {
-    //~ fields
-    //~ {
-        //~ p   1;
-    //~ }
-    //~ equations
-    //~ {
-        //~ "(U|k|epsilon)"      1;
-        //~ "(U|k|epsilon)Final" 1;
-    //~ }
-//~ }
 
 cache
 {

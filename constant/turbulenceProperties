@@ -15,11 +15,16 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-simulationType  RAS;
+simulationType  LES;
 
 RAS
 {
     #include "RASProperties"
+}
+
+LES
+{
+    #include "LESProperties"
 }
 
 
