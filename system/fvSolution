@@ -49,54 +49,54 @@ solvers
         smoother        symGaussSeidel;
         tolerance       1e-6;
         relTol          0.1;
+        nSweeps         1;
+        minIter         1;
     }
 
     "(U|k|epsilon|nuTilda)Final"
     {
         $U;
         relTol          0;
+        nSweeps         1;
+        minIter         1;
     }
 }
 
-PIMPLE
+SIMPLE
 {
-    correctPhi          no;
-    nOuterCorrectors    1;
-    nCorrectors         2;
-    nNonOrthogonalCorrectors 0;
-    turbOnFinalIterOnly true;
+    correctPhi          yes;
+    nNonOrthogonalCorrectors 1;
+    consistent          no;
 
-    //~ residualControl
-    //~ {
-        //~ U
-        //~ {
-            //~ tolerance 1e-6;
-            //~ relTol 0;
-        //~ }
-        //~ p
-        //~ {
-            //~ tolerance 5e-4;
-            //~ relTol 0;
-        //~ }
-    //~ }
+    residualControl
+    {
+	U               1e-5;
+        p               1e-5;
+        k               1e-5;
+        epsilon         1e-5;
+
+	// nuTilda depends on k and epsilon, so it also works with RANS
+        //nuTilda         1e-6; // Used in Spalart-Allmara's model
+    }
 }
 
-//~ relaxationFactors
-//~ {
-    //~ fields
-    //~ {
-        //~ p   1;
-    //~ }
-    //~ equations
-    //~ {
-        //~ "(U|k|epsilon)"      1;
-        //~ "(U|k|epsilon)Final" 1;
-    //~ }
-//~ }
+relaxationFactors
+{
+    fields
+    {
+        p   0.4; // 1.0
+    }
+    equations
+    {
+        "(U|k|epsilon)"      0.6; //0.7
+    }
+}
 
+/*
 cache
 {
     grad(U);
 }
+*/
 
 // ************************************************************************* //

@@ -14,7 +14,7 @@ FoamFile
 }}
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-application     pimpleFoam;
+application     simpleFoam;
 
 startFrom       startTime;
 
@@ -56,6 +56,8 @@ libs
 functions
 {{
     #includeFunc probes
+    #include sampling_BT1
+    /*
     fieldAverage
     {{
         type            fieldAverage;
@@ -93,6 +95,7 @@ functions
             }}
         );
     }}
+    */
 }}
 
 DebugSwitches

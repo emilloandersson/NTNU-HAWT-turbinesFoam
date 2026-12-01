@@ -12,7 +12,7 @@ setFormat csv;
 interpolationScheme cellPoint;
 fields
 (
-    UMean
+    U
 );
 
 sets
