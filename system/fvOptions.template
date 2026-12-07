@@ -36,6 +36,7 @@ turbine1
         rotorRadius         0.472;
         yawAngle            {turbine1_yaw};
         divisions           99;
+        bladeMultiplier     3;
         printPerf           false;
 
         dynamicStall
@@ -47,7 +48,7 @@ turbine1
         endEffects
         {{
             active          on;
-            endEffectsModel Glauert; // liftingLine || Glauert || Shen
+            endEffectsModel liftingLine; // liftingLine || Glauert || Shen
             GlauertCoeffs
             {{
                 tipEffects  on;
@@ -66,14 +67,16 @@ turbine1
         {{
             blade1
             {{
-                writePerf   true;
-                writeElementPerf true;
-                printPerf   false;
-                nElements   56;
-                velocitySampleRadius   2.0;
-                endEffectsCorrectAoA   true;
-                endEffectsCorrectWindAngle true;
-                endEffectsCorrectAngleClamp 10;
+                writePerf                    false;
+                writePerfEnd                 true;
+                writeElementPerf             false;
+                writeElementPerfEnd          true;
+                printPerf                    false;
+                nElements                    56;
+                velocitySampleRadius         2.0;
+                endEffectsCorrectAoA         true;
+                endEffectsCorrectWindAngle   true;
+                endEffectsCorrectAngleClamp  10;
                 elementProfiles
                 (
                     cylinder
@@ -96,25 +99,13 @@ turbine1
                     #include "elementData"
                 );
             }}
-            blade2
-            {{
-                $blade1;
-                writePerf   false;
-                writeElementPerf false;
-                azimuthalOffset 120.0;
-            }}
-            blade3
-            {{
-                $blade2;
-                azimuthalOffset 240.0;
-            }}
         }}
 
         tower
         {{
             includeInTotalDrag  false; // default is false
-            printPerf   false;
-            nElements   28;
+            printPerf           false;
+            nElements           28;
             elementProfiles (cylinder);
             elementData
             ( // axial distance (turbine axis), height, diameter
@@ -125,8 +116,8 @@ turbine1
 
         hub
         {{
-            printPerf   false;
-            nElements   1;
+            printPerf  false;
+            nElements  1;
             elementProfiles (cylinder);
             elementData
             ( // axial distance, height, diameter
@@ -140,8 +131,8 @@ turbine1
         {{
             S826
             {{
-                tableType              multiRe; // singleRe (default) || multiRe
-                Re                     1e5; // For tableType = singleRe
+                tableType  multiRe; // singleRe (default) || multiRe
+                Re         1e5; // For tableType = singleRe
                 data // For tableType = singleRe
                 (   // alpha C_l C_d
 		    #include "../foilData/S826_1e5_Ostavan"
@@ -187,6 +178,7 @@ turbine2
         tipSpeedRatio       {turbine2_tsr};
         rotorRadius         0.447;
         yawAngle            {turbine2_yaw};
+        bladeMultiplier     3;
         divisions           99;
         printPerf           false;
 
@@ -204,14 +196,16 @@ turbine2
         {{
             blade1
             {{
-                writePerf   true;
-                writeElementPerf true;
-                printPerf   false;
-                nElements   56;
-                velocitySampleRadius   2.0;
-                endEffectsCorrectAoA   true;
-                endEffectsCorrectWindAngle true;
-                endEffectsCorrectAngleClamp 10;
+                writePerf                    false;
+                writePerfEnd                 true;
+                writeElementPerf             false;
+                writeElementPerfEnd          true;
+                printPerf                    false;
+                nElements                    56;
+                velocitySampleRadius         2.0;
+                endEffectsCorrectAoA         true;
+                endEffectsCorrectWindAngle   true;
+                endEffectsCorrectAngleClamp  10;
                 elementProfiles
                 (
                     cylinder
@@ -234,25 +228,13 @@ turbine2
                     #include "elementData"
                 );
             }}
-            blade2
-            {{
-                $blade1;
-                writePerf   false;
-                writeElementPerf false;
-                azimuthalOffset 120.0;
-            }}
-            blade3
-            {{
-                $blade2;
-                azimuthalOffset 240.0;
-            }}
         }}
 
         tower
         {{
-            includeInTotalDrag  false; // default is false
-            printPerf   false;
-            nElements   28;
+            includeInTotalDrag   false; // default is false
+            printPerf            false;
+            nElements            28;
             elementProfiles (cylinder);
             elementData
             ( // axial distance (turbine axis), height, diameter
@@ -266,8 +248,8 @@ turbine2
 
         hub
         {{
-            printPerf   false;
-            nElements   1;
+            printPerf  false;
+            nElements  1;
             elementProfiles (cylinder);
             elementData
             ( // axial distance, height, diameter
@@ -281,8 +263,8 @@ turbine2
         {{
             S826
             {{
-                tableType              multiRe; // singleRe (default) || multiRe
-                Re                     1e5; // For tableType = singleRe
+                tableType  multiRe; // singleRe (default) || multiRe
+                Re         1e5; // For tableType = singleRe
                 data // For tableType = singleRe
                 (   // alpha C_l C_d
 		    #include "../foilData/S826_1e5_Ostavan"
