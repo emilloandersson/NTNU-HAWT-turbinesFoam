@@ -55,7 +55,25 @@ libs
 
 functions
 {{
+    cellVolumeField
+    {{
+        type            exprField;
+        libs            (fieldFunctionObjects);
+
+        field           V;
+        expression      "vol()";
+        dimensions      [0 3 0 0 0 0 0];
+
+        executeControl  outputTime;
+        writeControl    outputTime;
+
+        store           true;
+        autowrite       true;
+    }}
+
     #includeFunc probes
+    #include sampling_BT1
+
     fieldAverage
     {{
         type            fieldAverage;
