@@ -19,7 +19,17 @@ planes
 
         surfaceFormat vtk;
 
-        fields        (U p nut k epsilon);
+        fields
+            (
+                U
+                p
+                nut
+                k
+                epsilon
+                turbine1_force
+                turbine2_force
+                V
+            );
 
         surfaces
         (
@@ -50,6 +60,18 @@ planes
             }
 
             // xz-planes
+            BT1_yz-plane_x-0D // Rotor plane
+            {
+                type        cuttingPlane;
+                planeType   pointAndNormal;
+                pointAndNormalDict
+                {
+                    point  (3.660 0 0);
+                    normal (1 0 0);
+                }
+                interpolate true;
+            }
+
             BT1_yz-plane_x-1D
             {
                 type        cuttingPlane;
@@ -101,7 +123,14 @@ lines
         setFormat           raw;
         interpolationScheme cellPoint;
 
-        fields              (U p nut k epsilon);
+        fields
+            (
+                U
+                p
+                nut
+                k
+                epsilon
+            );
 
         // shared values
         horz_min            -1.3410;
