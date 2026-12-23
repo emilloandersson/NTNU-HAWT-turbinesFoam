@@ -107,7 +107,7 @@ turbine1
         {{
             includeInTotalDrag  false; // default is false
             printPerf           false;
-            nElements           28;
+            nElements           36;
             elementProfiles (cylinder);
             elementData
             ( // axial distance (turbine axis), height, diameter
@@ -205,7 +205,7 @@ turbine2
                 writeElementPerfEnd          true;
                 printPerf                    false;
                 nElements                    56;
-                meshFactor                   2.0
+                meshFactor                   2.0;
                 velocitySampleRadius         2.0;
                 endEffectsCorrectAoA         true;
                 endEffectsCorrectWindAngle   true;
@@ -238,7 +238,7 @@ turbine2
         {{
             includeInTotalDrag   false; // default is false
             printPerf            false;
-            nElements            28;
+            nElements            36;
             elementProfiles (cylinder);
             elementData
             ( // axial distance (turbine axis), height, diameter
